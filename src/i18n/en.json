@@ -21,7 +21,7 @@
     "toggleTheme": "Toggle theme"
   },
   "nonprofitBanner": {
-    "text": "This is an independent, non-profit guide compiled by travel enthusiasts to provide the most objective information about visiting Chuam Chotdaebawi Rock. It is free, and we are affiliated with no organization.",
+    "text": "This is an independent guide compiled by travel enthusiasts to provide the most objective information about visiting Chuam Chotdaebawi Rock. It is free, and we are affiliated with no organization.",
     "dataSource": "All attraction information on this site is cross-checked against public materials from the Korea Tourism Organization (VISITKOREA), Donghae City Hall and the Gangwon Special Self-Governing Province, with no commercial recommendations."
   },
   "mission": {
@@ -94,7 +94,7 @@
     "eyebrow": "Live weather · Travel advice",
     "title": "Live Weather & 7-Day Forecast",
     "subtitle": "We don't just show the numbers — we tell you what to actually do about them.",
-    "attributionLabel": "Weather data · Open-Meteo",
+    "attributionLabel": "KMA forecast",
     "loading": "Loading…",
     "condUnknown": "Unknown",
     "error": "Weather is unavailable right now.",
@@ -662,7 +662,7 @@
   },
   "footer": {
     "siteName": "Chuam Chotdaebawi Rock (추암 촛대바위)",
-    "rights": "© 2026 Chuam Chotdaebawi Rock Guide — an independent non-profit attraction information project. All rights reserved.",
+    "rights": "© 2026 Chuam Chotdaebawi Rock Guide — an independent attraction information project. All rights reserved.",
     "mission": {
       "title": "Our Mission",
       "text": "So that every traveler visiting Donghae can experience this candlestick rock rising from the sea, we have organized scattered official information into this guide — only to give you the purest sunrise, sea breeze and legend."
@@ -681,7 +681,7 @@
       { "name": "Donghae City Hall", "url": "https://www.dh.go.kr" },
       { "name": "Gangwon Special Self-Governing Province", "url": "https://state.gwd.go.kr" }
     ],
-    "disclaimer": "This website is an independent non-profit visitor information project. We are affiliated with no government agency or official organization.",
+    "disclaimer": "This website is an independent visitor information project. We are affiliated with no government agency or official organization.",
     "dataSource": "All attraction information referenced on this site is cross-checked against public materials from the Korea Tourism Organization (VISITKOREA), Donghae City Hall and the Gangwon Special Self-Governing Province, with no commercial recommendations.",
     "dataSourceLabel": "Data Source"
   },
@@ -691,7 +691,7 @@
     "sections": [
       { "heading": "1. Information Collection", "content": "This site has no contact form or account feature. Hosting and embedded services may receive technical request data." },
       { "heading": "2. Use of Information", "content": "Google Analytics is disabled by default and loads only after your permission, which you can change in Cookie Settings." },
-      { "heading": "3. Cookies & Tracking", "content": "Google Maps, Google Fonts and Open-Meteo may receive requests when their content is used. Their own privacy policies apply." },
+      { "heading": "3. Cookies & Tracking", "content": "Google Maps, Google Fonts may receive requests when their content is used. Their own privacy policies apply." },
       { "heading": "4. Data Security", "content": "Your browser can clear stored preferences. No internet transmission is guaranteed to be completely secure." }
     ]
   },
@@ -700,14 +700,14 @@
     "lastUpdated": "Last updated: June 2026",
     "sections": [
       { "heading": "1. Acceptance of Terms", "content": "By accessing and using this website, you agree to be bound by these terms. If you disagree with any part, do not use the service." },
-      { "heading": "2. Use of Service", "content": "This website is an independent non-profit visitor information project. The information provided is for general informational purposes only. You agree to use the site responsibly and lawfully." },
+      { "heading": "2. Use of Service", "content": "This website is an independent visitor information project. The information provided is for general informational purposes only. You agree to use the site responsibly and lawfully." },
       { "heading": "3. Intellectual Property", "content": "All content on this site, including text, images and logos, unless otherwise stated, is the property of the site owner. Unauthorized use, reproduction or distribution is strictly prohibited." },
       { "heading": "4. Limitation of Liability", "content": "We are not liable for any direct, indirect, incidental or consequential damages arising from the use or inability to use this site or the information contained in it." }
     ]
   },
   "cookieSettings": {
     "title": "Cookie Settings",
-    "description": "Choose whether to enable Google Analytics. It is off until you save permission. This setting does not control Google Maps, Google Fonts, Open-Meteo, or hosting services. Cloudflare may insert a performance analytics beacon; this Google Analytics switch does not control it.",
+    "description": "Choose whether to enable Google Analytics. It is off until you save permission. This setting does not control Google Maps, Google Fonts or hosting services. Cloudflare may insert a performance analytics beacon; this Google Analytics switch does not control it.",
     "essential": { "title": "Strictly Necessary Cookies", "description": "The site stores your theme and analytics choice in your browser where available.", "badge": "Always active" },
     "analytics": { "title": "Analytics Cookies", "description": "Google Analytics loads only after you allow it. You can change that choice here." },
     "marketing": { "title": "Marketing Cookies", "description": "Used to track visitors across sites." },
@@ -887,7 +887,7 @@
         "text": "Chuam did not erase the fishing-port past, but through the rock, anthem backdrop and signs lets the public, while viewing, realize what this land has gone through.",
         "items": [
           "Story depth and water contact complete at the same place.",
-          "This is exactly the value a non-profit science site should amplify."
+          "This is exactly the value an independent science site should amplify."
         ]
       }
     ]

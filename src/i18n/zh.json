@@ -21,7 +21,7 @@
     "toggleTheme": "切換主題"
   },
   "nonprofitBanner": {
-    "text": "這是由熱心旅行者整理的非營利獨立指南，旨在提供最客觀的楚岩燭台岩遊覽資訊，不收取任何費用，也不隸屬於任何機構。",
+    "text": "這是由熱心旅行者整理的獨立指南，旨在提供最客觀的楚岩燭台岩遊覽資訊，不收取任何費用，也不隸屬於任何機構。",
     "dataSource": "本站所有景點資訊，均對照考證自韓國旅遊發展局（VISITKOREA）、東海市廳與江原特別自治道廳公開資料，不含任何商業性推薦。"
   },
   "mission": {
@@ -159,7 +159,7 @@
     "eyebrow": "即時天氣 · 出行建議",
     "title": "即時天氣與 7 日預報",
     "subtitle": "不只給你溫度和天氣，還直接告訴你「該怎麼做」。",
-    "attributionLabel": "天氣數據 · Open-Meteo",
+    "attributionLabel": "韩国气象厅预报",
     "loading": "正在獲取天氣…",
     "condUnknown": "未知天氣",
     "error": "暫時無法獲取天氣資訊。",
@@ -890,7 +890,7 @@
   },
   "footer": {
     "siteName": "楚岩燭台岩（Chuam Chotdaebawi Rock）",
-    "rights": "© 2026 楚岩燭台岩科普指南 — 獨立非營利景點資訊項目。保留所有權利。",
+    "rights": "© 2026 楚岩燭台岩科普指南 — 獨立景點資訊項目。保留所有權利。",
     "mission": {
       "title": "我們的使命",
       "text": "為了讓每一位到訪東海市的旅客都不錯過這根矗立在海面上的燭台岩，我們把零散的官方資訊整理成這份指南，只為給你最純粹的日出、海風與傳說體驗。"
@@ -924,7 +924,7 @@
         "url": "https://state.gwd.go.kr"
       }
     ],
-    "disclaimer": "本網站是一個獨立的非營利遊客資訊項目。我們與任何政府機構或官方組織均無隸屬關係。",
+    "disclaimer": "本網站是一個獨立的遊客資訊項目。我們與任何政府機構或官方組織均無隸屬關係。",
     "dataSource": "本站引用的景點資訊，均對照考證自韓國旅遊發展局（VISITKOREA）、東海市廳（Donghae City Hall）與江原特別自治道廳（Gangwon Province Office）公開資料，不含任何商業性推薦。",
     "dataSourceLabel": "數據源 · Data Source"
   },
@@ -942,7 +942,7 @@
       },
       {
         "heading": "3. Cookie 與追蹤",
-        "content": "使用相關內容時，Google Maps、Google Fonts 和 Open-Meteo 可能收到請求，並適用各自的隱私政策。"
+        "content": "使用相關內容時，Google Maps、Google Fonts 可能收到請求，並適用各自的隱私政策。"
       },
       {
         "heading": "4. 數據安全",
@@ -960,7 +960,7 @@
       },
       {
         "heading": "2. 服務使用",
-        "content": "本網站是一個獨立的非營利遊客資訊項目。所提供的資訊僅用於一般資訊目的。您同意以負責任且合法的方式使用本網站。"
+        "content": "本網站是一個獨立的遊客資訊項目。所提供的資訊僅用於一般資訊目的。您同意以負責任且合法的方式使用本網站。"
       },
       {
         "heading": "3. 知識產權",
@@ -974,7 +974,7 @@
   },
   "cookieSettings": {
     "title": "Cookie 設置",
-    "description": "選擇是否啟用 Google Analytics；保存允許前預設關閉。此設定不控制 Google Maps、Google Fonts、Open-Meteo 或主機服務。 Cloudflare 可能插入效能分析信標，這個 Google Analytics 開關無法控制它。",
+    "description": "選擇是否啟用 Google Analytics；保存允許前預設關閉。此設定不控制 Google Maps、Google Fonts 或主機服務。 Cloudflare 可能插入效能分析信標，這個 Google Analytics 開關無法控制它。",
     "essential": {
       "title": "嚴格必要的 Cookie",
       "description": "可用時，網站會在瀏覽器中保存主題與分析選擇。",
@@ -1246,7 +1246,7 @@
         "text": "楚岩沒有抹去漁港的前史，反而透過奇岩、國歌取景與說明系統，讓公眾在觀岩時也意識到這片土地曾經歷過什麼。",
         "items": [
           "故事深度與親水體驗在同一地點完成。",
-          "這正是非營利科普網站最適合放大的價值。"
+          "這正是獨立科普網站最適合放大的價值。"
         ]
       }
     ]

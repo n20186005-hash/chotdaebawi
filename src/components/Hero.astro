@@ -1,17 +1,11 @@
 ---
 import { getI18n } from '../i18n/ui';
-const { messages } = getI18n(Astro.url);
+const { messages, lang } = getI18n(Astro.url);
+const labels = {"ko":["기상청 강원 예보 (동해)","한국천문연구원 일출 시각","기상청 해상예보","이 사이트는 날씨와 일출·일몰 데이터를 자동으로 가져오지 않습니다. 링크를 선택하면 각 기관의 사이트가 열립니다."],"en":["KMA Gangwon forecast for the Donghae area","KASI sunrise times","KMA marine forecasts","This site does not retrieve weather or sunrise and sunset data automatically. The links open the relevant official websites."],"ja":["韓国気象庁の江原予報（東海周辺）","韓国天文研究院の日の出時刻","韓国気象庁の海上予報","当サイトは天気・日の出・日没のデータを自動取得しません。リンクを選ぶと各機関のサイトが開きます。"],"zh":["韩国气象厅江原预报（东海一带）","韩国天文研究院日出时刻","韩国气象厅海上预报","本网站不会自动获取天气或日出日落数据。点击链接后会打开相应机构的官方网站。"]};
+const [weatherLabel, daylightLabel] = labels[lang];
 const h = messages.hero;
 const facts = h.quickFacts ?? [];
-const live = h.liveInfo ?? {};
 const planner = h.sunrisePlanner ?? {};
-const w = messages.weather ?? {};
-// 传给客户端脚本的天气字典，避免在组件内硬编码多语言文案
-const heroWeather = {
-  cond: w.cond ?? {},
-  condUnknown: w.condUnknown ?? '',
-  loading: w.loading ?? '',
-};
 ---
 
 <section id="overview" class="relative min-h-[84vh] sm:min-h-[90vh] flex items-center justify-center text-center overflow-hidden">
@@ -46,8 +40,8 @@ const heroWeather = {
 
     <!-- Live data placeholders: weather + tomorrow's sunrise -->
     <div class="flex flex-wrap items-center justify-center gap-2 mb-7">
-      <span class="live-pill">🌤️ {live.weather}：<span id="current-weather" class="live-placeholder">—</span></span>
-      <span class="live-pill">🌅 {live.sunrise}：<span id="sunrise-time" class="live-placeholder">—</span></span>
+      <a class="live-pill" href="https://www.weather.go.kr/w/forecast/overall/short-term.do?stnId=105" rel="noreferrer">🌤️ {weatherLabel}</a>
+      <a class="live-pill" href="https://astro.kasi.re.kr/life/pageView/6" rel="noreferrer">🌅 {daylightLabel}</a>
     </div>
 
     {planner.title && (
@@ -63,11 +57,11 @@ const heroWeather = {
           <div class="grid grid-cols-2 gap-3 shrink-0">
             <div class="rounded-2xl px-4 py-3" style="background: rgba(15,32,21,0.28);">
               <p class="text-xs uppercase tracking-[0.18em] text-white/65">{planner.arriveLabel}</p>
-              <p id="sunrise-arrive-time" class="text-xl font-semibold text-white mt-1">—</p>
+              <p class="mt-1 text-sm font-semibold text-white"><a class="underline" href="https://astro.kasi.re.kr/life/pageView/6" rel="noreferrer">{daylightLabel}</a></p>
             </div>
             <div class="rounded-2xl px-4 py-3" style="background: rgba(15,32,21,0.28);">
-              <p class="text-xs uppercase tracking-[0.18em] text-white/65">{planner.azimuthLabel}</p>
-              <p id="sunrise-azimuth" class="text-xl font-semibold text-white mt-1">—</p>
+              <p class="text-xs uppercase tracking-[0.18em] text-white/65">{daylightLabel}</p>
+              <p class="mt-1 text-sm font-semibold text-white"><a class="underline" href="https://astro.kasi.re.kr/life/pageView/6" rel="noreferrer">{daylightLabel}</a></p>
             </div>
           </div>
         </div>
@@ -91,109 +85,5 @@ const heroWeather = {
     </div>
   </div>
 
-  <script type="application/json" id="hero-weather-i18n" is:inline set:html={JSON.stringify(heroWeather).replace(/</g, '\\u003c')}></script>
 
-  <script is:inline>
-    (function () {
-      var weatherEl = document.getElementById('current-weather');
-      var sunriseEl = document.getElementById('sunrise-time');
-      var arriveEl = document.getElementById('sunrise-arrive-time');
-      var azEl = document.getElementById('sunrise-azimuth');
-      if (!weatherEl || !sunriseEl) return;
-
-      // 天气文案统一取自各语种 i18n，此处不再硬编码
-      var dataEl = document.getElementById('hero-weather-i18n');
-      var W = {};
-      try { W = JSON.parse((dataEl && dataEl.textContent) || '{}') || {}; } catch (e) { W = {}; }
-
-      var url =
-        'https://api.open-meteo.com/v1/forecast?latitude=37.4793444&longitude=129.160125&current=temperature_2m,weather_code&daily=sunrise&timezone=Asia/Seoul';
-
-      // 天气码 → 文案，统一取自 i18n 的 weather.cond 字典
-      function weatherText(code) {
-        var cond = W.cond || {};
-        return cond[String(code)] || W.condUnknown || '—';
-      }
-
-      function formatHHMM(isoLike) {
-        if (!isoLike || typeof isoLike !== 'string') return '—';
-        var tIndex = isoLike.indexOf('T');
-        if (tIndex === -1) return '—';
-        return isoLike.slice(tIndex + 1, tIndex + 6) || '—';
-      }
-
-      function formatClock(date) {
-        if (!(date instanceof Date) || isNaN(date.getTime())) return '—';
-        var hours = String(date.getHours()).padStart(2, '0');
-        var minutes = String(date.getMinutes()).padStart(2, '0');
-        return hours + ':' + minutes;
-      }
-
-      function parseIsoLike(isoLike) {
-        if (!isoLike || typeof isoLike !== 'string') return null;
-        var parsed = new Date(isoLike);
-        return isNaN(parsed.getTime()) ? null : parsed;
-      }
-
-      // 日出方位（近似，忽略大气折射）：cos(Az)=sin(δ)/cos(φ)
-      function sunriseAzimuth(date, lat, lon) {
-        var rad = Math.PI / 180;
-        var phi = lat * rad;
-        var start = new Date(date.getFullYear(), 0, 0);
-        var day = Math.round((date - start) / 86400000);
-        var decl = -23.44 * Math.cos(rad * (360 / 365) * (day + 10));
-        var cosAz = Math.sin(decl * rad) / Math.cos(phi);
-        if (cosAz > 1) cosAz = 1;
-        if (cosAz < -1) cosAz = -1;
-        return Math.round(Math.acos(cosAz) / rad);
-      }
-
-      function setLoading() {
-        var msg = W.loading || '—';
-        weatherEl.textContent = msg;
-        sunriseEl.textContent = msg;
-      }
-
-      function setFallback() {
-        weatherEl.textContent = '—';
-        sunriseEl.textContent = '—';
-        if (arriveEl) arriveEl.textContent = '—';
-        if (azEl) azEl.textContent = '—';
-      }
-
-      setLoading();
-      fetch(url, { cache: 'no-store' })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          var temp = data && data.current ? data.current.temperature_2m : undefined;
-          var code = data && data.current ? data.current.weather_code : undefined;
-          var rises = data && data.daily && data.daily.sunrise ? data.daily.sunrise : undefined;
-
-          if (typeof temp === 'number' && typeof code === 'number') {
-            weatherEl.textContent = weatherText(code) + ' ' + Math.round(temp) + '°C';
-          } else {
-            weatherEl.textContent = '—';
-          }
-
-          // 取「明日」日出（数组第 2 项；不足则退化为今日）
-          var sunriseIso = (rises && rises.length >= 2) ? rises[1] : (rises ? rises[0] : undefined);
-          sunriseEl.textContent = formatHHMM(sunriseIso);
-
-          var sunriseDate = parseIsoLike(sunriseIso) || new Date();
-          if (arriveEl) {
-            var arriveDate = new Date(sunriseDate.getTime() - 40 * 60 * 1000);
-            arriveEl.textContent = formatClock(arriveDate);
-          }
-          if (azEl) {
-            azEl.textContent = '≈ ' + sunriseAzimuth(sunriseDate, 37.4793444, 129.160125) + '°';
-          }
-        })
-        .catch(function () {
-          setFallback();
-        });
-    })();
-  </script>
 </section>
