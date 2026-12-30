@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 600" width="490" height="600">
+  <title>Donghae · Five routes</title>
+  <desc>Five distinct dashed routes, numbered 11–13, 21–24, 31–34, 41–43 and 51–53. North is up. Sea to the east, mountains and river to the west.</desc>
+  <!-- Illustration brief: portrait travel-journal map with a clear compass, pencil-like terrain,
+       blue East Sea, rocky sunrise coast, port lighthouse, valley, cave and inland river.
+       Distinct dashed routes and number markers leave names to the editable page index. -->
+  <rect width="490" height="600" rx="19" fill="#f7f1df"/>
+  <path d="M378 0 Q357 37 379 61 L392 77 L392 106 L410 120 L404 151 L382 158 Q363 188 381 215 L399 241 L398 277 Q375 314 393 342 L412 364 L424 393 L411 420 L425 444 L422 468 L444 499 L427 527 Q417 551 439 577 L445 600 H490 V0Z" fill="#c8e1e8"/>
+  <path d="M378 0 Q357 37 379 61 L392 77 L392 106 L410 120 L404 151 L382 158 Q363 188 381 215 L399 241 L398 277 Q375 314 393 342 L412 364 L424 393 L411 420 L425 444 L422 468 L444 499 L427 527 Q417 551 439 577 L445 600" fill="none" stroke="#608f9a" stroke-width="2"/>
+  <path d="M0 239 Q41 220 55 263 T113 302 Q156 309 185 294 T239 319 Q259 338 279 339 T338 360 Q364 378 412 363" fill="none" stroke="#80b4bf" stroke-width="7" opacity=".8"/>
+  <path d="M0 239 Q41 220 55 263 T113 302 Q156 309 185 294 T239 319 Q259 338 279 339 T338 360 Q364 378 412 363" fill="none" stroke="#d5ebea" stroke-width="2"/>
+  <g fill="none" stroke="#b7bd99" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 162l33-59 29 43 25-29 37 56H25m24-41 12-14 9 14m40 3 6-8 9 11" stroke-width="3"/>
+    <path d="M27 184q58 17 126 2m-112 16q44 13 93 2m-95 194q42 9 87-9m-104 27q39 5 66-5m-50 132q48 17 110-6m-99 28q53 11 117-11m-10-514q38 22 89 1m-64 19q32 8 64 0" stroke-width="2"/>
+    <path d="M205 449l27-41 24 33 13-18 30 44H190Zm11-18 15-11 9 12" stroke-width="3"/>
+    <path d="M207 481q40 10 97-3m-108 19q38 11 81 3" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke="#7ca6b0" stroke-linecap="round" stroke-width="2">
+    <path d="M432 193q7-5 14 0t14 0m-18 11q7-5 14 0t14 0m-37 108q7-5 14 0t14 0m-22 12q7-5 14 0t14 0m-13 220q7-5 14 0" />
+    <path d="M429 409h43m-36 9h26" opacity=".7"/>
+  </g>
+  <g stroke="#727958" stroke-width="2" stroke-linejoin="round">
+    <path d="M224 218l13-26 13 26Zm13 0v12m-32-2 10-19 10 19Zm10 0v9" fill="#d8ddbd"/>
+    <path d="M318 74l2-33h12l2 33zm-1-33 9-8 9 8zm6 8h6v7h-6z" fill="#f6f0df"/>
+    <path d="M204 286q9-23 26-26 14 7 19 26Z" fill="#ded5ba"/>
+    <path d="M220 285q3-11 10-13 7 4 8 13" fill="#777a62"/>
+  </g>
+  <g stroke="#bd743a" stroke-width="2" stroke-linecap="round">
+    <path d="M442 409a14 14 0 0 1 28 0Z" fill="#e6ad68"/>
+    <path d="M455 388v-7m-13 13-6-6m31 6 6-5" fill="none"/>
+  </g>
+  <g transform="translate(60 49)" fill="#30443b">
+    <path d="M0 17 8-8 16 17 8 12Z"/>
+    <text x="8" y="-14" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700">N</text>
+  </g>
+  <path d="M360 155 Q337 147 327 117 T353 77" fill="none" stroke="#8a3634" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M169 407 Q150 411 133 441 T95 474 T58 510" fill="none" stroke="#335c43" stroke-width="4" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <path d="M399 552 Q428 540 423 510 Q411 490 388 478 T367 441" fill="none" stroke="#00647c" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round"/>
+  <path d="M260 269 Q259 238 291 228 Q342 217 383 269" fill="none" stroke="#743a76" stroke-width="4" stroke-dasharray="3 5" stroke-linecap="round"/>
+  <path d="M310 406 Q281 403 262 365 Q230 350 192 350" fill="none" stroke="#76500c" stroke-width="4" stroke-dasharray="10 5" stroke-linecap="round"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" font-weight="750">
+    <g transform="translate(360 155)"><circle r="19" fill="#8a3634" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">11</text></g>
+    <g transform="translate(327 117)"><circle r="19" fill="#8a3634" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">12</text></g>
+    <g transform="translate(353 77)"><circle r="19" fill="#8a3634" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">13</text></g>
+    <g transform="translate(169 407)"><circle r="19" fill="#335c43" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">21</text></g>
+    <g transform="translate(133 441)"><circle r="19" fill="#335c43" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">22</text></g>
+    <g transform="translate(95 474)"><circle r="19" fill="#335c43" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">23</text></g>
+    <g transform="translate(58 510)"><circle r="19" fill="#335c43" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">24</text></g>
+    <g transform="translate(399 552)"><circle r="19" fill="#00647c" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">31</text></g>
+    <g transform="translate(423 510)"><circle r="19" fill="#00647c" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">32</text></g>
+    <g transform="translate(388 478)"><circle r="19" fill="#00647c" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">33</text></g>
+    <g transform="translate(367 441)"><circle r="19" fill="#00647c" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">34</text></g>
+    <g transform="translate(260 269)"><circle r="19" fill="#743a76" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">41</text></g>
+    <g transform="translate(291 228)"><circle r="19" fill="#743a76" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">42</text></g>
+    <g transform="translate(383 269)"><circle r="19" fill="#743a76" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">43</text></g>
+    <g transform="translate(310 406)"><circle r="19" fill="#76500c" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">51</text></g>
+    <g transform="translate(262 365)"><circle r="19" fill="#76500c" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">52</text></g>
+    <g transform="translate(192 350)"><circle r="19" fill="#76500c" stroke="#fffaf1" stroke-width="2"/><text y="8" fill="white">53</text></g>
+  </g>
+</svg>

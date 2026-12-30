@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getI18n, languagesList } from '../../i18n/ui';
 import { topics } from '../../i18n/topics';
+import { donghaeMapCopy } from '../../i18n/donghae-map';
 
 export function getStaticPaths() {
   return languagesList.flatMap((lang) =>
@@ -96,6 +97,11 @@ const otherTopics = Object.keys(topics[lang]).filter((s) => s !== slug);
           <a href={mapUrl} target="_blank" rel="noopener noreferrer" class="font-semibold underline" style="color: var(--accent);">{utilities.map}</a>
           <a href={'/' + lang + '/sources/'} class="font-semibold underline" style="color: var(--accent);">{utilities.sources}</a>
         </div>
+        {slug === 'nearby-itinerary' && (
+          <p class="mt-4">
+            <a href={`/${lang}/donghae-travel-map/`} class="font-semibold underline" style="color: var(--accent);">{donghaeMapCopy[lang].entry}</a>
+          </p>
+        )}
         {slug === 'parking-directions' && (
           <p class="mt-5 rounded-xl border p-4 text-sm leading-relaxed" style="background: var(--bg-tertiary); color: var(--text-secondary); border-color: var(--border-color);">{utilities.train}</p>
         )}

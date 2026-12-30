@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getI18n, languagesList } from '../../i18n/ui';
+import { donghaeMapCopy, officialUrls, routeColors, routeSources, tipSources } from '../../i18n/donghae-map';
+
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = getI18n(Astro.url);
+const copy = donghaeMapCopy[lang];
+const prefix = '/' + lang + '/';
+const guideSlugs = ['sunrise', 'parking-directions', 'chuam-beach', 'chuam-suspension-bridge', 'nearby-itinerary', 'sources'];
+const coastGuideIndex: Record<string, number> = { '31': 2, '32': 0, '33': 4, '34': 3 };
+const routes = copy.routes.map(([title, timing, advice, stops], index) => ({
+  id: 'route-' + (index + 1),
+  title,
+  timing,
+  advice,
+  color: routeColors[index],
+  sources: routeSources[index],
+  stops: stops.map(([name, visit], stopIndex) => ({
+    name,
+    visit,
+    code: String(index + 1) + (stopIndex + 1),
+  })),
+}));
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: copy.faq.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+---
+
+<BaseLayout title={copy.title} description={copy.desc} path="donghae-travel-map" enableAnalytics={false}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(faq).replace(/</g, '\\u003c')}></script>
+
+  <article class="route-guide">
+    <header>
+      <a href={prefix}>{copy.back}</a>
+      <h1>{copy.h1}</h1>
+      <p>{copy.intro}</p>
+    </header>
+
+    <nav aria-label={copy.routesLabel}>
+      <ul class="route-links">
+        {routes.map((route) => (
+          <li><a href={'#' + route.id}>{route.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <section aria-labelledby="map-heading">
+      <h2 id="map-heading">{copy.map}</h2>
+      <div class="map-grid">
+        <figure>
+          <img src="/donghae-route-map.svg" alt={copy.alt} width="490" height="600" decoding="async" />
+          <figcaption>{copy.caption}</figcaption>
+        </figure>
+
+        <nav class="map-index" aria-labelledby="index-heading">
+          <h3 id="index-heading">{copy.index}</h3>
+          {routes.map((route) => (
+            <ul style={'--route-color:' + route.color} aria-label={route.title}>
+              {route.stops.map((stop) => (
+                <li>
+                  <a href={'#stop-' + stop.code}>
+                    <span class="marker">{stop.code}</span>
+                    <span>{stop.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    {routes.map((route) => (
+      <section class="route-section" id={route.id} style={'--route-color:' + route.color}>
+        <h2>{route.title}</h2>
+        <p>{route.timing}</p>
+        <p>{route.advice}</p>
+        <h3>{copy.stopTimes}</h3>
+        <ol class="stops">
+          {route.stops.map((stop) => (
+            <li id={'stop-' + stop.code}>
+              <h4><span class="marker">{stop.code}</span> {stop.name}</h4>
+              <p>{stop.visit}</p>
+              {stop.code in coastGuideIndex && (
+                <a href={prefix + guideSlugs[coastGuideIndex[stop.code]] + '/'}>{copy.nav[coastGuideIndex[stop.code]]}</a>
+              )}
+            </li>
+          ))}
+        </ol>
+        <ul class="source-links" aria-label={copy.official}>
+          {route.sources.map((source) => (
+            <li><a href={officialUrls[source]}>{copy.sources[source]}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section aria-labelledby="tips-heading">
+      <h2 id="tips-heading">{copy.tipsLabel}</h2>
+      {copy.tips.map(([heading, details], index) => (
+        <div class="trip-tip">
+          <h3>{heading}</h3>
+          <p>{details}</p>
+          <ul class="source-links" aria-label={copy.official}>
+            {tipSources[index].map((source) => (
+              <li><a href={officialUrls[source]}>{copy.sources[source]}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">{copy.faqLabel}</h2>
+      {copy.faq.map(([question, answer]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </section>
+
+    <nav aria-labelledby="related-heading">
+      <h2 id="related-heading">{copy.linksHeading}</h2>
+      <ul class="source-links">
+        {guideSlugs.map((slug, index) => (
+          <li><a href={prefix + slug + '/'}>{copy.nav[index]}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .route-guide {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .route-guide :is(h1, h2, h3, h4) {
+    line-height: 1.25;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  h1 { margin: .7rem 0 1rem; font-size: clamp(1.9rem, 4vw, 3rem); }
+  h2 { margin: 0 0 .75rem; font-size: clamp(1.4rem, 3vw, 2rem); }
+  h3 { margin: 1rem 0 .5rem; font-size: 1.16rem; }
+  p { margin: 0 0 .85rem; max-width: 74ch; }
+  section, nav { margin-top: 2rem; }
+  a { text-decoration: underline; text-underline-offset: .18em; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .route-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+  }
+  .route-links a {
+    display: block;
+    min-height: 44px;
+    padding: .45rem .6rem;
+    border: 1px solid var(--border-color);
+    border-radius: .55rem;
+  }
+  .map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+  figure { margin: 0; }
+  figure img { width: 100%; max-width: 490px; height: auto; display: block; }
+  figcaption { margin-top: .55rem; }
+  .map-index { margin: 0; font-size: max(16px, 1rem); }
+  .map-index h3 { margin-top: 0; }
+  .map-index ul { margin: 0 0 .65rem; }
+  .map-index a { display: flex; gap: .5rem; align-items: baseline; padding: .32rem .18rem; }
+  .marker {
+    display: inline-grid;
+    place-content: center;
+    min-width: 2em;
+    min-height: 2em;
+    border-radius: 50%;
+    color: #fff;
+    background-color: var(--route-color);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .route-section {
+    border-top: .25rem solid var(--route-color);
+    padding-top: 1rem;
+  }
+  [id^="stop-"], .route-section { scroll-margin-top: 6rem; }
+  .stops { margin: 0; padding: 0; list-style: none; }
+  .stops li { margin-bottom: .95rem; }
+  .stops h4 { margin-bottom: .35rem; font-size: 1.06rem; }
+  .source-links { margin: .5rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
+  .source-links li { margin-bottom: .35rem; }
+  .trip-tip { margin-bottom: 1.25rem; }
+  details {
+    margin-top: .65rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: .55rem;
+    background: var(--card-bg);
+  }
+  details p { margin: .65rem 0 0; }
+  summary { cursor: pointer; font-weight: 700; }
+  @media (max-width: 640px) {
+    .map-grid { grid-template-columns: 1fr; }
+  }
+</style>
