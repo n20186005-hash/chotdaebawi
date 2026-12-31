@@ -36,6 +36,7 @@ interface MapCopy {
   map: string;
   alt: string;
   caption: string;
+  scrollHint: string;
   index: string;
   routesLabel: string;
   tipsLabel: string;
@@ -110,6 +111,7 @@ export const donghaeMapCopy: Record<string, MapCopy> = {
     "map": "동해시 코스 지도",
     "alt": "북쪽 묵호, 그 아래 도심 천곡, 동남 해안의 추암, 서쪽 내륙으로 이어지는 북평·전천·무릉을 보여 주는 개략도.",
     "caption": "위쪽은 북쪽이고 오른쪽은 동해입니다. 코스별 정차 순서를 알아보기 쉽게 배치한 개략도입니다. 실제 이동에는 현장 표지와 번호별 지명을 확인하세요.",
+    "scrollHint": "지도가 잘리면 좌우로 밀어 보세요. 키보드에서는 지도 영역으로 이동한 뒤 왼쪽·오른쪽 화살표 키를 사용하세요.",
     "index": "번호별 방문지",
     "routesLabel": "코스 고르기",
     "tipsLabel": "출발 전 확인",
@@ -297,6 +299,7 @@ export const donghaeMapCopy: Record<string, MapCopy> = {
     "map": "Donghae route map",
     "alt": "Schematic with Mukho in the north, downtown Cheongok below it, Chuam on the southeast coast, and Bukpyeong, Jeoncheon and Mureung extending west inland.",
     "caption": "North is up and the East Sea is on the right. Route areas are spread out to show the order of stops. Follow local signs and use the numbered index for place names.",
+    "scrollHint": "If the map is clipped, swipe sideways. With a keyboard, focus the map area and use the left and right arrow keys.",
     "index": "Numbered stop index",
     "routesLabel": "Choose a route",
     "tipsLabel": "Before you go",
@@ -484,6 +487,7 @@ export const donghaeMapCopy: Record<string, MapCopy> = {
     "map": "東海市路線地圖",
     "alt": "示意圖上方為墨湖，往下是市區泉谷，東南岸是楚岩，北坪、箭川和武陵往西延伸到內陸。",
     "caption": "上方為北，右側是海。站點經過疏排以呈現停靠次序。實際移動請依現場指示，並以編號索引核對地名。",
+    "scrollHint": "若地圖顯示不完整，可向左右滑動。使用鍵盤時，先將焦點移到地圖區，再按左右方向鍵。",
     "index": "站點編號索引",
     "routesLabel": "選擇路線",
     "tipsLabel": "出發前查看",
@@ -671,6 +675,7 @@ export const donghaeMapCopy: Record<string, MapCopy> = {
     "map": "東海市のコース地図",
     "alt": "北に墨湖、その南に市街地の泉谷、南東の海岸に楚岩、西の内陸へ北坪、チョンチョン川、武陵が続く概略図。",
     "caption": "上が北、右が海です。訪問順が読みやすいように間隔を広げた概略図です。現地標識と番号別の地名を確認して移動してください。",
+    "scrollHint": "地図が見切れるときは左右にスワイプしてください。キーボードでは地図にフォーカスし、左右の矢印キーで移動できます。",
     "index": "立ち寄り先の番号索引",
     "routesLabel": "コースを選ぶ",
     "tipsLabel": "出発前の確認",

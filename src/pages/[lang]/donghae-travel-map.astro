@@ -59,7 +59,10 @@ const faq = {
       <h2 id="map-heading">{copy.map}</h2>
       <div class="map-grid">
         <figure>
-          <img src="/donghae-route-map.svg" alt={copy.alt} width="490" height="600" decoding="async" />
+          <p class="map-scroll-hint" id="map-scroll-hint">{copy.scrollHint}</p>
+          <div class="map-scroll" role="region" tabindex="0" aria-labelledby="map-heading" aria-describedby="map-scroll-hint">
+            <img src="/donghae-route-map.svg" alt={copy.alt} width="490" height="600" decoding="async" />
+          </div>
           <figcaption>{copy.caption}</figcaption>
         </figure>
 
@@ -181,8 +184,20 @@ const faq = {
     align-items: start;
     gap: 1.5rem;
   }
-  figure { margin: 0; }
-  figure img { width: 100%; max-width: 490px; height: auto; display: block; }
+  figure { margin: 0; min-width: 0; }
+  .map-scroll-hint { margin-bottom: .5rem; }
+  .map-scroll {
+    max-width: 490px;
+    overflow-x: auto;
+  }
+  .map-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .map-scroll img {
+    width: 490px;
+    min-width: 490px;
+    max-width: none;
+    height: auto;
+    display: block;
+  }
   figcaption { margin-top: .55rem; }
   .map-index { margin: 0; font-size: max(16px, 1rem); }
   .map-index h3 { margin-top: 0; }
